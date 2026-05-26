@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Transação</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>💰 Controle Financeiro</h1>
+     <button id="btn-tema" onclick="alternarTema()">🌙</button>
+    <a href="/" class="btn-voltar">← Voltar</a>
+  </header>
+
+  <main class="form-wrapper">
+
+    <h2>✏️ Editar Transação</h2>
+
+    <form action="" method="post">
+
+      <!-- CAMPO 1: Nome -->
+      <div class="campo">
+        <label for="nome">📝 Descrição</label>
+        <!--
+          value="{{ transacao['nome'] }}"
+          → preenche o campo com o valor atual do banco
+        -->
+        <input
+          type="text"
+          id="nome"
+          name="nome"
+          value="{{ transacao['nome'] }}"
+          required
+        >
+      </div>
+
+      <!-- CAMPO 2: Valor -->
+      <div class="campo">
+        <label for="valor">💵 Valor (R$)</label>
+        <input
+          type="number"
+          id="valor"
+          name="valor"
+          step="0.01"
+          min="0.01"
+          value="{{ transacao['valor'] }}"
+          required
+        >
+      </div>
+
+      <!-- CAMPO 3: Tipo -->
+      <div class="campo">
+        <label for="tipo">📊 Tipo</label>
+        <!--
+          selected → marca a opção que já estava salva no banco
+        -->
+        <select id="tipo" name="tipo" required>
+          <option value="receita"
+            {{ 'selected' if transacao['tipo'] == 'receita' }}>
+            ✅ Receita
+          </option>
+          <option value="despesa"
+            {{ 'selected' if transacao['tipo'] == 'despesa' }}>
+            ❌ Despesa
+          </option>
+        </select>
+      </div>
+
+      <!-- CAMPO 4: Categoria -->
+      <div class="campo">
+        <label for="categoria">🏷️ Categoria</label>
+        <select id="categoria" name="categoria" required>
+          <optgroup label="Receitas">
+            <option value="salario"
+              {{ 'selected' if transacao['categoria'] == 'salario' }}>
+              💼 Salário
+            </option>
+            <option value="freelance"
+              {{ 'selected' if transacao['categoria'] == 'freelance' }}>
+              💻 Freelance
+            </option>
+            <option value="outros_receita"
+              {{ 'selected' if transacao['categoria'] == 'outros_receita' }}>
+              📦 Outros (receita)
+            </option>
+          </optgroup>
+          <optgroup label="Despesas">
+            <option value="alimentacao"
+              {{ 'selected' if transacao['categoria'] == 'alimentacao' }}>
+              🍔 Alimentação
+            </option>
+            <option value="transporte"
+              {{ 'selected' if transacao['categoria'] == 'transporte' }}>
+              🚗 Transporte
+            </option>
+            <option value="lazer"
+              {{ 'selected' if transacao['categoria'] == 'lazer' }}>
+              🎮 Lazer
+            </option>
+            <option value="saude"
+              {{ 'selected' if transacao['categoria'] == 'saude' }}>
+              💊 Saúde
+            </option>
+            <option value="educacao"
+              {{ 'selected' if transacao['categoria'] == 'educacao' }}>
+              📚 Educação
+            </option>
+            <option value="outros"
+              {{ 'selected' if transacao['categoria'] == 'outros' }}>
+              📦 Outros
+            </option>
+          </optgroup>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-salvar">
+        💾 Salvar Alterações
+      </button>
+
+    </form>
+  </main>
+
+<script>
+  // ao abrir a página, verifica se o tema escuro estava ativo
+  if (localStorage.getItem('tema') === 'dark') {
+    document.body.classList.add('dark')
+    document.getElementById('btn-tema').textContent = '☀️'
+  }
+
+  function alternarTema() {
+    document.body.classList.toggle('dark')
+    const btn = document.getElementById('btn-tema')
+    if (document.body.classList.contains('dark')) {
+      btn.textContent = '☀️'
+      localStorage.setItem('tema', 'dark')
+    } else {
+      btn.textContent = '🌙'
+      localStorage.setItem('tema', 'light')
+    }
+  }
+</script>
+
+</body>
+</html>

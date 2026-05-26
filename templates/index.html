@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Controle Financeiro</title>
+</head>
+<body>
+    
+<header>
+    <h1>Controle Financeiro</h1>
+     <button id="btn-tema" onclick="alternarTema()">🌙</button>
+    <a href="/adicionar" class="btn-add">+ Adicionar</a>
+</header>
+
+
+
+<!-- cards de resumo -->
+<section class="cards">
+
+    <div class="card receita">
+        <span>Receitas</span>
+       <strong>R$ {{ "%.2f"|format(receitas) }}</strong>
+    </div>
+
+   <div class="card despesa">
+    <span>Despesas</span>
+    <strong>R$ {{ "%.2f"|format(despesas) }}</strong>
+</div>
+
+    <div class="card saldo {{ 'positivo' if saldo >= 0 else 'negativo' }}">
+      <span>Saldo</span>
+      <strong>R$ {{ "%.2f"|format(saldo) }}</strong>
+    </div>
+</section> 
+
+ <!-- TABELA DE TRANSAÇÕES -->
+  <section class="tabela-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        {% for t in transacoes %}
+        <tr class="{{ t['tipo'] }}">
+          <td>{{ t['nome'] }}</td>
+          <td>{{ t['categoria'] }}</td>
+          <td>
+            {% if t['tipo'] == 'receita' %}
+               Receita
+            {% else %}
+               Despesa
+            {% endif %}
+          </td>
+          <td>R$ {{ "%.2f"|format(t['valor']) }}</td>
+          <td>{{ t['data'] }}</td>
+          <td class="acoes">
+            <a href="/editar/{{ t['id'] }}" class="btn-editar">Editar</a>
+            <a href="/deletar/{{ t['id'] }}" class="btn-deletar"
+               onclick="return confirm('Tem certeza?')">Deletar</a>
+          </td>
+        </tr>
+        {% endfor %}
+
+        {% if not transacoes %}
+        <tr>
+          <td colspan="6" class="vazio">Nenhuma transação ainda. Adicione uma! 👆</td>
+        </tr>
+        {% endif %}
+
+      </tbody>
+    </table>
+  </section>
+
+
+
+<script>
+  // ao abrir a página, verifica se o tema escuro estava ativo
+  if (localStorage.getItem('tema') === 'dark') {
+    document.body.classList.add('dark')
+    document.getElementById('btn-tema').textContent = '☀️'
+  }
+
+  function alternarTema() {
+    document.body.classList.toggle('dark')
+    const btn = document.getElementById('btn-tema')
+    if (document.body.classList.contains('dark')) {
+      btn.textContent = '☀️'
+      localStorage.setItem('tema', 'dark')
+    } else {
+      btn.textContent = '🌙'
+      localStorage.setItem('tema', 'light')
+    }
+  }
+</script>
+
+</body>
+</html>
